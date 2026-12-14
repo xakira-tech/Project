@@ -1,0 +1,35 @@
+/* Printable appointment slip */
+.slip-body { padding: 16px; }
+.slip-toolbar { max-width: 640px; margin: 0 auto 16px; display: flex; justify-content: space-between; gap: 10px; }
+.slip-toolbar .btn-ghost { color: var(--blue); }
+.slip-error { max-width: 640px; margin: 0 auto; }
+
+.slip {
+  max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid var(--blue); border-radius: 14px; padding: 24px 28px;
+}
+.slip[hidden] { display: none; }
+.slip-head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 3px solid var(--accent); margin-bottom: 18px; }
+.slip-head h1 { margin: 0; font-size: 1.4rem; color: var(--blue); }
+.slip-head p { margin: 0; color: var(--muted); }
+
+.slip-ref { text-align: center; background: #eef3fc; border-radius: 10px; padding: 14px 10px 10px; margin-bottom: 18px; }
+.slip-ref span { display: block; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.slip-ref strong { display: block; font-family: Consolas, monospace; font-size: 1.7rem; letter-spacing: 1px; color: var(--blue); margin: 2px 0 10px; }
+.barcode { background: #fff; display: inline-block; padding: 8px 6px 4px; border-radius: 6px; max-width: 100%; overflow: hidden; }
+.barcode svg { display: block; max-width: 100%; height: auto; }
+
+.slip .details { font-size: 1rem; }
+.slip-foot { border-top: 1px dashed var(--border); margin-top: 16px; padding-top: 12px; color: var(--muted); font-size: .85rem; }
+.slip-foot p { margin: 4px 0; }
+
+.req-box { text-align: left; background: #fff9e6; border: 1px solid #f0dfa0; border-radius: 10px; padding: 12px 16px; margin: 0 0 16px; font-size: .9rem; }
+.req-box ul { margin: 6px 0; padding-left: 20px; }
+.req-box small { color: var(--muted); }
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .slip-body { padding: 0; }
+  .slip { border: 2px solid #000; box-shadow: none; }
+  .slip-ref, .req-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

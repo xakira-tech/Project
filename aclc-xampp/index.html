@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACLC College Online Appointment – Log in</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>ACLC College</h1>
+          <p>Online Appointment System · Tacloban City</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-wrap">
+    <section class="card auth-card">
+      <h2 class="auth-title">Welcome</h2>
+      <p class="hint auth-sub">Students, instructors, deans and staff all start here. Log in with your email, or create an account to book an appointment.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" role="tab" aria-selected="true" data-tab="login" type="button">Log in</button>
+        <button class="auth-tab" role="tab" aria-selected="false" data-tab="register" type="button">Create account</button>
+      </div>
+
+      <p class="form-error" id="authError" role="alert" hidden></p>
+
+      <!-- Log in -->
+      <form id="loginForm" class="form-grid one-col" novalidate>
+        <label>Email
+          <input type="text" name="email" autocomplete="username" required placeholder="you@gmail.com">
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit" id="loginBtn">Log in</button>
+        <p class="hint">Forgot your password? Please ask the school office to reset it for you.</p>
+      </form>
+
+      <!-- Create account -->
+      <form id="registerForm" class="form-grid one-col" novalidate hidden>
+        <label>Full name
+          <input type="text" name="fullName" autocomplete="name" required maxlength="100" placeholder="Juan Dela Cruz">
+        </label>
+        <label>Email <small class="opt">(you will use this to log in)</small>
+          <input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="juan@gmail.com">
+        </label>
+        <label>Mobile number
+          <input type="tel" name="phone" autocomplete="tel" required placeholder="09XXXXXXXXX">
+        </label>
+        <label>Password <small class="opt">(at least 8 characters)</small>
+          <input type="password" name="password" autocomplete="new-password" required minlength="8">
+        </label>
+        <label>Confirm password
+          <input type="password" name="confirm" autocomplete="new-password" required minlength="8">
+        </label>
+
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="staffToggle">
+          <span>I am an instructor or dean at ACLC</span>
+        </label>
+        <fieldset class="role-request" id="roleRequest" hidden disabled>
+          <legend>Instructor / dean request</legend>
+          <div class="form-grid one-col">
+            <label>I am a
+              <select name="requestedRole">
+                <option value="teacher">Instructor</option>
+                <option value="dean">Dean</option>
+              </select>
+            </label>
+            <label>Branch
+              <select name="requestBranch" id="requestBranch" required></select>
+            </label>
+            <label>Department or position
+              <input type="text" name="requestNote" maxlength="200" placeholder="e.g., BS Information Technology">
+            </label>
+          </div>
+          <p class="hint">An administrator must approve this. Until then your account works as a student account.</p>
+        </fieldset>
+
+        <button class="btn btn-primary" type="submit" id="registerBtn">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ACLC College · Online Appointment System</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

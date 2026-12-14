@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an appointment – ACLC College</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>ACLC College</h1>
+          <p>Online Appointment System · Tacloban City</p>
+        </div>
+      </div>
+      <div class="user-bar">
+        <span class="who" id="whoBar"></span>
+        <a class="btn btn-ghost" id="dashLink" href="admin/" hidden>Dashboard</a>
+        <button class="btn btn-ghost" id="openMine" type="button">My appointments</button>
+        <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="form-error" id="loadError" hidden></p>
+
+    <!-- Step 1: branch -->
+    <section class="card" aria-labelledby="branchHeading">
+      <h2 id="branchHeading"><span class="step">1</span> Choose a branch</h2>
+      <div class="branch-grid" id="branchGrid">
+        <p class="hint">Loading branches…</p>
+      </div>
+    </section>
+
+    <!-- Step 2: type -->
+    <section class="card locked" id="typeCard" aria-labelledby="typeHeading">
+      <h2 id="typeHeading"><span class="step">2</span> What would you like to book?</h2>
+      <div class="type-tabs" role="tablist">
+        <button class="type-tab active" role="tab" aria-selected="true" data-type="enrollment" type="button">
+          <strong>Enrollment</strong>
+          <small>New, transferee, or returning students</small>
+          <small class="hours" data-hours="enrollment"></small>
+        </button>
+        <button class="type-tab" role="tab" aria-selected="false" data-type="meeting" type="button">
+          <strong>Meeting</strong>
+          <small>Meet with the registrar, accounting, guidance, or a department head</small>
+          <small class="hours" data-hours="meeting"></small>
+        </button>
+        <button class="type-tab" role="tab" aria-selected="false" data-type="consultation" type="button">
+          <strong>Teacher consultation</strong>
+          <small>Meet one of our teachers during their consultation hours</small>
+          <small class="hours">Hours are set by each teacher</small>
+        </button>
+      </div>
+
+      <div class="teacher-pick" id="teacherPick" hidden>
+        <label>Choose a teacher
+          <select id="teacherSelect"></select>
+        </label>
+        <p class="hint" id="teacherHint"></p>
+      </div>
+    </section>
+
+    <!-- Step 3: date & time -->
+    <section class="card locked" id="dateCard" aria-labelledby="dateHeading">
+      <h2 id="dateHeading"><span class="step">3</span> Pick a date and time</h2>
+
+      <div class="schedule-grid">
+        <div class="calendar" id="calendar">
+          <div class="cal-head">
+            <button class="icon-btn" id="prevMonth" type="button" aria-label="Previous month">&#8249;</button>
+            <h3 id="monthLabel"></h3>
+            <button class="icon-btn" id="nextMonth" type="button" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+
+          <ul class="legend">
+            <li><i class="dot dot-available"></i> Available</li>
+            <li><i class="dot dot-selected"></i> Selected</li>
+            <li><i class="dot dot-faded"></i> Holiday / closed / full</li>
+          </ul>
+          <div class="holiday-list" id="holidayList"></div>
+        </div>
+
+        <div class="slots">
+          <h3 id="slotsTitle">Select a date first</h3>
+          <div class="slot-grid" id="slotGrid"></div>
+          <p class="hint" id="slotHint">Faded dates are holidays, past dates, fully booked days, or days the office is closed for this appointment type.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: details -->
+    <section class="card locked" id="detailsCard" aria-labelledby="detailsHeading">
+      <h2 id="detailsHeading"><span class="step">4</span> Your details</h2>
+
+      <form id="appointmentForm" novalidate>
+        <div class="summary" id="summary">No date and time selected yet.</div>
+
+        <div class="form-grid">
+          <label>Full name
+            <input type="text" name="fullName" autocomplete="name" required maxlength="100" placeholder="Juan Dela Cruz">
+          </label>
+          <label>Email <small class="opt">(from your account)</small>
+            <input type="email" name="email" autocomplete="email" required maxlength="150" readonly>
+          </label>
+          <label>Mobile number
+            <input type="tel" name="phone" autocomplete="tel" required placeholder="09XXXXXXXXX">
+          </label>
+        </div>
+
+        <!-- Spam trap: real people never see or fill this in -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <!-- Enrollment-only fields -->
+        <fieldset class="type-fields" data-for="enrollment">
+          <legend>Enrollment information</legend>
+          <div class="form-grid">
+            <label>Student type
+              <select name="studentType" required>
+                <option value="">Select…</option>
+                <option>New student (Freshman)</option>
+                <option>Transferee</option>
+                <option>Returning / Continuing student</option>
+                <option>Senior High School graduate</option>
+              </select>
+            </label>
+            <label>Level
+              <select name="level" id="levelSelect" required>
+                <option value="">Select…</option>
+                <option value="shs">Senior High School</option>
+                <option value="college">College</option>
+              </select>
+            </label>
+            <label>Program / strand
+              <select name="program" id="programSelect" required>
+                <option value="">Select a level first</option>
+              </select>
+            </label>
+            <label>Last school attended
+              <input type="text" name="lastSchool" required maxlength="120" placeholder="School name">
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Meeting-only fields -->
+        <fieldset class="type-fields" data-for="meeting" hidden disabled>
+          <legend>Meeting information</legend>
+          <div class="form-grid">
+            <label>Office / person to meet
+              <select name="office" required>
+                <option value="">Select…</option>
+                <option>Registrar</option>
+                <option>Accounting / Cashier</option>
+                <option>Admissions</option>
+                <option>Guidance Office</option>
+                <option>Program Head</option>
+                <option>Academic Affairs</option>
+              </select>
+            </label>
+            <label>I am a
+              <select name="role" required>
+                <option value="">Select…</option>
+                <option>Student</option>
+                <option>Parent / Guardian</option>
+                <option>Prospective student</option>
+                <option>Instructor</option>
+                <option>Dean</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="span-2">Purpose of the meeting
+              <textarea name="purpose" rows="3" required maxlength="500" placeholder="Briefly describe what you'd like to discuss"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Teacher-consultation-only fields -->
+        <fieldset class="type-fields" data-for="consultation" hidden disabled>
+          <legend>Consultation information</legend>
+          <div class="form-grid">
+            <label>I am a
+              <select name="cRole" required>
+                <option value="">Select…</option>
+                <option>Student</option>
+                <option>Parent / Guardian</option>
+                <option>Prospective student</option>
+                <option>Instructor</option>
+                <option>Dean</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Student name and section <small class="opt">(optional)</small>
+              <input type="text" name="studentInfo" maxlength="120" placeholder="e.g., Maria Santos, BSIT 2-A">
+            </label>
+            <label class="span-2">What would you like to discuss?
+              <textarea name="cPurpose" rows="3" required maxlength="500" placeholder="Briefly describe the reason for the consultation"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="submitBtn">Confirm appointment</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ACLC College · Online Appointment System</p>
+    </div>
+  </footer>
+
+  <!-- Confirmation modal -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="check">&#10003;</div>
+      <h2 id="confirmTitle">Appointment booked!</h2>
+      <p>Please save your reference number. Your appointment is <strong>pending</strong> until the school confirms it.</p>
+      <div class="ref" id="confirmRef"></div>
+      <dl class="details" id="confirmDetails"></dl>
+      <div class="req-box" id="confirmReq" hidden></div>
+      <div class="actions center">
+        <a class="btn btn-ghost" id="printSlip" href="#" target="_blank" rel="noopener">Print slip</a>
+        <button class="btn btn-primary" id="closeConfirm" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My appointments modal -->
+  <div class="modal" id="mineModal" hidden>
+    <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="mineTitle">
+      <h2 id="mineTitle">My appointments</h2>
+      <p class="form-error" id="mineError" hidden></p>
+      <div id="mineList"></div>
+      <button class="btn btn-ghost" id="closeMine" type="button">Close</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

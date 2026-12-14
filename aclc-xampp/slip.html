@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Slip – ACLC College</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/slip.css">
+</head>
+<body class="slip-body">
+
+  <div class="slip-toolbar no-print">
+    <a class="btn btn-ghost" href="index.html">&larr; Back to booking</a>
+    <button class="btn btn-primary" id="printBtn" type="button" hidden>Print slip</button>
+  </div>
+
+  <p class="form-error slip-error" id="slipError" hidden></p>
+
+  <article class="slip" id="slip" hidden>
+    <header class="slip-head">
+      <span class="brand-mark">A</span>
+      <div>
+        <h1>ACLC College</h1>
+        <p>Appointment Slip</p>
+      </div>
+    </header>
+
+    <div class="slip-ref">
+      <span>Reference number</span>
+      <strong id="slipRef"></strong>
+      <div id="slipBarcode" class="barcode" aria-label="Barcode of the reference number"></div>
+    </div>
+
+    <dl class="details" id="slipDetails"></dl>
+
+    <section id="slipReq" class="req-box" hidden></section>
+
+    <footer class="slip-foot">
+      <p>Please arrive 10 minutes early and show this slip (printed or on your phone) at the school office.</p>
+      <p id="slipPrinted"></p>
+    </footer>
+  </article>
+
+  <script src="js/slip.js"></script>
+</body>
+</html>

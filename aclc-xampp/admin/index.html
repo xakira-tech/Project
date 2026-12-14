@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ACLC Appointments – Admin</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Dashboard -->
+  <div id="appView" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div><h1>ACLC Admin</h1><p id="whoami"></p></div>
+        </div>
+        <div class="user-bar">
+          <a class="btn btn-ghost" href="../book.html">Book an appointment</a>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="stats" id="stats"></div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-panel="appointments" type="button">Appointments</button>
+        <button class="tab report-ok" data-panel="reports" type="button">Reports</button>
+        <button class="tab teacher-only" data-panel="myhours" type="button">My consultation hours</button>
+        <button class="tab staff-only" data-panel="holidays" type="button">Holidays &amp; closures</button>
+        <button class="tab super-only" data-panel="settings" type="button">Schedule settings</button>
+        <button class="tab super-only" data-panel="teachers" type="button">Teachers</button>
+        <button class="tab super-only" data-panel="staff" type="button">Accounts</button>
+        <button class="tab" data-panel="account" type="button">My account</button>
+      </nav>
+
+      <!-- Appointments -->
+      <section class="card panel" id="panel-appointments">
+        <form class="checkin" id="checkinForm">
+          <label class="grow">Check in a visitor
+            <input name="ref" placeholder="Scan the barcode or type the reference number, e.g. ACLC-ENR-K7P2M" autocomplete="off" autocapitalize="characters">
+          </label>
+          <button class="btn btn-primary" type="submit">Check in</button>
+        </form>
+        <form class="filters" id="filters">
+          <label class="super-only">Branch
+            <select name="branch" id="filterBranch"><option value="">All branches</option></select>
+          </label>
+          <label>Type
+            <select name="type">
+              <option value="">All</option>
+              <option value="enrollment">Enrollment</option>
+              <option value="meeting">Meeting</option>
+              <option value="consultation">Teacher consultation</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="no_show">No-show</option>
+            </select>
+          </label>
+          <label>From <input type="date" name="from"></label>
+          <label>To <input type="date" name="to"></label>
+          <label class="grow">Search <input type="search" name="q" placeholder="Name, email, phone or reference"></label>
+          <div class="filter-actions">
+            <button class="btn btn-primary" type="submit">Apply</button>
+            <button class="btn btn-ghost" type="button" id="clearFilters">Clear</button>
+            <button class="btn btn-ghost" type="button" id="exportBtn">Export CSV</button>
+          </div>
+        </form>
+        <p class="hint" id="listCount"></p>
+        <div class="table-wrap">
+          <table class="data" id="apptTable">
+            <thead>
+              <tr><th>Date &amp; time</th><th>Reference</th><th>Branch</th><th>Type</th><th>Name</th><th>Contact</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section class="card panel" id="panel-reports" hidden>
+        <h2>Reports</h2>
+        <form class="filters" id="reportForm">
+          <label class="super-only">Branch
+            <select name="branch" id="reportBranch"><option value="">All branches</option></select>
+          </label>
+          <label>From <input type="date" name="from"></label>
+          <label>To <input type="date" name="to"></label>
+          <div class="filter-actions">
+            <button class="btn btn-primary" type="submit">Show report</button>
+            <button class="btn btn-ghost" type="button" data-range="7">Last 7 days</button>
+            <button class="btn btn-ghost" type="button" data-range="30">Last 30 days</button>
+            <button class="btn btn-ghost" type="button" data-range="90">Last 90 days</button>
+          </div>
+        </form>
+        <div id="reportBody"><p class="hint">Loading…</p></div>
+      </section>
+
+      <!-- Teachers -->
+      <section class="card panel" id="panel-teachers" hidden>
+        <h2>Teachers</h2>
+        <p class="hint">Teachers listed here can be booked for consultations. Give a teacher a login so they can approve their own bookings and set their own hours.</p>
+        <form class="filters" id="teacherForm">
+          <label>Name <input name="name" required maxlength="100" placeholder="e.g., Maria Santos"></label>
+          <label>Department <input name="department" maxlength="100" placeholder="e.g., BS Information Technology"></label>
+          <label>Branch <select name="branch_id" id="teacherBranch" required></select></label>
+          <label>Login email <small class="opt">(optional)</small> <input name="username" autocomplete="off"></label>
+          <label>Password <small class="opt">(optional)</small> <input type="password" name="password" autocomplete="new-password" minlength="8"></label>
+          <div class="filter-actions"><button class="btn btn-primary" type="submit">Add teacher</button></div>
+        </form>
+        <div class="table-wrap">
+          <table class="data" id="teacherTable">
+            <thead><tr><th>Teacher</th><th>Branch</th><th>Login</th><th>Consultation hours</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Teacher: own hours -->
+      <section class="card panel" id="panel-myhours" hidden>
+        <h2>My consultation hours</h2>
+        <p class="hint">Students can book you only during these times. Each booking lasts 30 minutes.</p>
+        <div id="myHoursEditor" class="hours-editor"></div>
+        <div class="actions"><button class="btn btn-primary" id="myHoursSave" type="button">Save my hours</button></div>
+      </section>
+
+      <!-- Holidays -->
+      <section class="card panel" id="panel-holidays" hidden>
+        <h2>Holidays &amp; closures</h2>
+        <p class="hint">Dates added here appear faded on the booking calendar and cannot be booked.</p>
+        <form class="filters" id="holidayForm">
+          <label>Date <input type="date" name="date" required></label>
+          <label class="grow">Name <input name="name" required maxlength="120" placeholder="e.g., Tacloban Charter Day"></label>
+          <label class="super-only">Applies to
+            <select name="branch_id" id="holidayBranch"><option value="">All branches</option></select>
+          </label>
+          <div class="filter-actions"><button class="btn btn-primary" type="submit">Add</button></div>
+        </form>
+        <div class="table-wrap">
+          <table class="data" id="holidayTable">
+            <thead><tr><th>Date</th><th>Name</th><th>Branch</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="card panel" id="panel-settings" hidden>
+        <h2>Schedule settings</h2>
+        <p class="hint">Work days, hours, slot length and how many people can book the same time slot (per branch).</p>
+        <div id="settingsForms"></div>
+      </section>
+
+      <!-- Accounts -->
+      <section class="card panel" id="panel-staff" hidden>
+        <h2>Accounts</h2>
+        <p class="hint">Students, instructors and deans create their own accounts on the login page. Here you approve instructor and dean requests, reset forgotten passwords, and create administrators.</p>
+
+        <div id="requestsBox" hidden>
+          <h3>Instructor and dean requests</h3>
+          <div class="table-wrap">
+            <table class="data" id="requestTable">
+              <thead><tr><th>Person</th><th>Wants to be</th><th>Branch</th><th>Department or position</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Create an administrator</h3>
+        <form class="filters" id="staffForm">
+          <label>Full name <input name="full_name" maxlength="100" autocomplete="off"></label>
+          <label>Email (login) <input name="username" required autocomplete="off"></label>
+          <label>Password <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+          <label>Access
+            <select name="branch_id" id="staffBranch"><option value="">All branches (main admin)</option></select>
+          </label>
+          <div class="filter-actions"><button class="btn btn-primary" type="submit">Create administrator</button></div>
+        </form>
+
+        <h3>All accounts</h3>
+        <form class="filters" id="accountSearch">
+          <label class="grow">Search <input type="search" name="q" placeholder="Name or email"></label>
+          <div class="filter-actions"><button class="btn btn-primary" type="submit">Search</button></div>
+        </form>
+        <div class="table-wrap">
+          <table class="data" id="staffTable">
+            <thead><tr><th>Person</th><th>Role</th><th>Branch</th><th>Created</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section class="card panel" id="panel-account" hidden>
+        <h2>Change password</h2>
+        <form id="passwordForm" class="form-grid one-col narrow">
+          <label>Current password <input type="password" name="current" required autocomplete="current-password"></label>
+          <label>New password (min. 8 characters) <input type="password" name="new" required minlength="8" autocomplete="new-password"></label>
+          <button class="btn btn-primary" type="submit">Update password</button>
+        </form>
+      </section>
+
+      <p class="form-error" id="appError" hidden></p>
+      <p class="ok-msg" id="appOk" hidden></p>
+    </main>
+  </div>
+
+  <!-- Details modal -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-box wide">
+      <h2>Appointment details</h2>
+      <dl class="details" id="detailBody"></dl>
+      <label class="note-label">Internal note
+        <textarea id="detailNote" rows="2" maxlength="500" placeholder="Visible to staff only"></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn btn-primary" id="saveNote" type="button">Save note</button>
+        <button class="btn btn-ghost" id="closeDetail" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit a teacher's hours (main admin) -->
+  <div class="modal" id="hoursModal" hidden>
+    <div class="modal-box wide">
+      <h2 id="hoursTitle">Consultation hours</h2>
+      <div id="hoursEditor" class="hours-editor"></div>
+      <p class="form-error" id="hoursError" hidden></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="hoursSave" type="button">Save hours</button>
+        <button class="btn btn-ghost" id="hoursClose" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule modal -->
+  <div class="modal" id="resModal" hidden>
+    <div class="modal-box wide">
+      <h2>Reschedule</h2>
+      <p id="resInfo" class="hint"></p>
+      <label>New date <input type="date" id="resDate"></label>
+      <div class="slot-grid" id="resSlots"></div>
+      <p class="form-error" id="resError" hidden></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="resSave" type="button">Save new schedule</button>
+        <button class="btn btn-ghost" id="resClose" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
